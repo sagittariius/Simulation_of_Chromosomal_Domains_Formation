@@ -43,6 +43,9 @@ def p_curves(matrix, bin_size= 12000):
     Returns:
         distances: genomic distances in bp
         contacts: mean contact at each distance
+
+    Author: Anastasiia Streltsova
+    AI assistance: Claude explained the method, code written by the author.
     """
     rows, columns = matrix.shape
     distances = []
@@ -66,19 +69,58 @@ def normalization(distances, contacts, ref_bp=60000):
         ref_bp: reference distance in bp
     Returns:
         contacts divided by the contact at ref_bp
+
+    Author: Anastasiia Streltsova
+    AI assistance: Claude explained the method, code written by the author.    
     """
     index = 0
     for i in range(len(distances)):
         if distances[i] == ref_bp:
             index = i
     return contacts/contacts[index]
-     
+
+def score(dist_sim, cont_sim, dist_data, cont_data):
+    """
+    Measures how closely a simulated P(s) curve matches real Hi-C data.
+
+    Assumes dist_data are 10 kb, 20 kb, 30 kb, ... (Rao at 10 kb bins),
+    so distance s is at index s // 10000 - 1
+
+    Args:
+        dist_sim, cont_sim: simulated distances (bp) and normalized contacts
+        dist_data, cont_data: data distances (bp) and normalized contacts
+    Returns:
+        score (float): 0 = perfect match, lower is better
+    
+    Author: Anastasiia Streltsova
+    AI assistance: Claude explained the method, code written by the author.
+    """
+    scores = []
+    for i in range(len(dist_sim)):
+        if 60000 <= dist_sim[i] <= 1000000 and dist_sim[i] % 60000 == 0:
+            data_inx = dist_sim[i]//10000 -1
+            ratio = cont_sim[i]/ cont_data[data_inx]
+            difference = abs(np.log10(ratio))
+            scores.append(difference)
+    return np.mean(scores)
 
 if __name__ == "__main__":
     bounds = (65_000_000, 70_000_000)
     genome = genome_parser("ctcf_whole_genome.bed")
     positions = ctcf_to_position(genome, "chr14", BP_PER_BIN, bounds)
     bin_width = 20   # 20 sites x 600 bp = 12 kb per map bin
+
+    # Real Hi-C P(s)
+    rao_file = "rao_chr14_65-70Mb_10kb.npy"
+    if os.path.exists(rao_file):
+        rao = np.load(rao_file)
+    else:
+        rao = hc.load_hic("chr14", bounds[0], bounds[1], 10000)
+        np.save(rao_file, rao)
+        
+    distances_rao, contacts_rao = p_curves(rao, 10000)
+    contacts_rao = normalization(distances_rao, contacts_rao)
+    plt.loglog(distances_rao, contacts_rao, label="Rao 2014 Hi-C")
 
     # Simulated P(s) with and without CTCF blocking
     for p in (0.0, 0.99):
@@ -90,20 +132,10 @@ if __name__ == "__main__":
         matrix = build_contact_map(seq, snapshots, bin_width).average()
         distances, contacts = p_curves(matrix, bin_width * BP_PER_BIN)
         contacts = normalization(distances, contacts)
+        mean_score = score(distances, contacts, distances_rao, contacts_rao)
+        print(f"p = {p}: score {mean_score:.3f}")
         plt.loglog(distances, contacts, label=f"simulation, p = {p}")
-
-    # Real Hi-C P(s)
-    rao_file = "rao_chr14_65-70Mb_10kb.npy"
-    if os.path.exists(rao_file):
-        rao = np.load(rao_file)
-    else:
-        rao = hc.load_hic("chr14", bounds[0], bounds[1], 10000)
-        np.save(rao_file, rao)
-    
-    distances, contacts = p_curves(rao, 10000)
-    contacts = normalization(distances, contacts)
-    plt.loglog(distances, contacts, label="Rao 2014 Hi-C")
-
+        
     plt.xlabel("Genomic distance (bp)")
     plt.ylabel("Contact probability (relative to 60 kb)")
     plt.legend()
