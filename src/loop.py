@@ -8,7 +8,9 @@ from matplotlib.colors import LogNorm
 from visualization import plot_arcs
 
 BP_PER_BIN = 600 # One simulation bin = 600 bp
+BIN_WIDTH = 10 # Resolution of 6 kb
 PROB_BLOCK = 0.99
+
 
 # Anastasiia with Claude
 def loop(cohesins, seq, time, prob_block=PROB_BLOCK):
@@ -109,12 +111,10 @@ def main(prob_block=PROB_BLOCK):
     plot_arcs(final, path=f"results/arcs_p{prob_block}.png")
 
     # Making contact map
-    bin_width = 10 
-    contact_map = build_contact_map(seq, snapshots, bin_width)
+    contact_map = build_contact_map(seq, snapshots, BIN_WIDTH)
     contact = contact_map.observed_over_expected()
 
     # Plotting contact map with genomic axes
-    map_bin_bp = bin_width * BP_PER_BIN   # 10 * 600 = 6,000 bp per map bin (matches paper's resolution)
     start_mb = bounds[0] / 1e6
     end_mb = bounds[1] / 1e6
 
@@ -132,5 +132,4 @@ def main(prob_block=PROB_BLOCK):
 
 
 if __name__ == "__main__":
-    for p in (0.0,0.99):
-       main(prob_block=p)
+    main()
