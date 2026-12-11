@@ -11,7 +11,7 @@ from matplotlib.patches import Arc
 RAO_HIC_URL = ("https://ftp.ncbi.nlm.nih.gov/geo/series/GSE63nnn/GSE63525/suppl/"
                "GSE63525_GM12878_insitu_primary%2Breplicate_combined_30.hic")
 
-
+# Grace
 def load_hic(chrom, start, end, res, url=RAO_HIC_URL):
     """Real Hi-C contacts for one region as a square matrix (KR-normalized),
     streamed from GEO. Rao's file names chromosomes "14", not "chr14"."""
@@ -25,7 +25,7 @@ def load_hic(chrom, start, end, res, url=RAO_HIC_URL):
             mat[i, j] = mat[j, i] = r.counts
     return mat
 
-
+# Grace
 def observed_over_expected(mat):
     """Claude helped update this function from dataclass.py: Divide each diagonal by its mean, so distance no longer dominates.
     Used on both maps so they are on the same scale."""
@@ -39,6 +39,7 @@ def observed_over_expected(mat):
             oe[idx, idx + d] = oe[idx + d, idx] = diag / np.nanmean(diag)
     return oe
 
+# Grace
 def load_rao_loops(path, chrom, start, end, res):
     """Rao's loops in the region as (bin_i, bin_j) pairs.
     File: GSE63525_GM12878_primary+replicate_HiCCUPS_looplist.txt.gz"""
@@ -56,7 +57,7 @@ def load_rao_loops(path, chrom, start, end, res):
                 loops.append((sorted(((x - start) // res, (y - start) // res))))
     return loops
 
-
+# Grace
 def find_sim_loops(snapshots, bin_width, n_bins, min_count=10, fold=2.0, edge=3):
     """
     Simulated loops = (left bin, right bin) pairs that cohesin sits at much more
@@ -85,7 +86,7 @@ def find_sim_loops(snapshots, bin_width, n_bins, min_count=10, fold=2.0, edge=3)
                 loops.append((i, j))
     return loops
 
-
+# Grace
 def match_loops(sim_loops, real_loops, tol=2):
     """A loop matches if both anchors are within tol bins (2 bins = 20 kb).
     Returns (Rao loops found by the simulation, simulated loops that match Rao)."""
@@ -95,7 +96,7 @@ def match_loops(sim_loops, real_loops, tol=2):
     correct = sum(any(close(s, r) for r in real_loops) for s in sim_loops)
     return found, correct
 
-
+# Grace
 def plot_loop_arcs(sim_loops, real_loops, res, start, path="loop_arcs.png", tol=2):
     """
     Simulated loops as arcs above the line, Rao loops as arcs below it.
