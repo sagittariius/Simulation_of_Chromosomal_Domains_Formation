@@ -48,7 +48,7 @@ Run:
   A bound cohesin moves each leg one site outward.
 - At a CTCF site, a leg is blocked with probability `prob_block`
   (default 1.0)
-- Each step, a cohesin unbinds with probability 0.007
+- Each step, a cohesin unbinds with probability 0.01
 - Snapshots are taken every 10 steps. The second half is used
   for averaging.
 
