@@ -17,22 +17,26 @@ Requirements: Python 3.13.2, numpy, matplotlib, hicstraw, pytest
 
     pip install numpy matplotlib hicstraw pytest
 
-Data files needed in the repo folder:
+Data files in `data/`:
 - `ctcf_whole_genome.bed` — CTCF ChIP-seq peaks (<source>)
+- `rao_chr14_65-70Mb_10kb.npy` — Rao 2014 Hi-C matrix for the region
+  (downloaded with `hic_compare.load_hic`)
 - `GSE63525_GM12878_primary+replicate_HiCCUPS_looplist.txt.gz` —
-  Rao 2014 loop list (GEO GSE63525)
+  Rao 2014 loop list (GEO GSE63525), used by `hic_compare.py`;
+  not included in the repo
 
-Run:
+Run from the repo folder (not from inside `src/`):
 
-    python loop.py       # simulation + loop-based contact map
-    python sh_loop.py    # simulation + shortest-path contact map
-    python pcurves.py    # P(s) curves and score vs Rao Hi-C
+    python src/main.py   # full pipeline; figures saved to results/
     pytest               # tests
+
+Single steps can also be run on their own, e.g. `python src/loop.py`.
 
 ## Files
 
 | File | Contents |
 |---|---|
+| `src/main.py` | Runs the full pipeline: loop-based maps, shortest-path map, P(s) |
 | `dataclass.py` | `Cohesin`, `Sequence`, `ContactMap` classes |
 | `loop.py` | Main simulation loop; contact map built from loop positions |
 | `sh_loop.py` | Contact map built from shortest-path distances |
@@ -40,7 +44,9 @@ Run:
 | `hic_compare.py` | Loads Rao Hi-C data; finds simulated loops; compares them with Rao loops |
 | `visualization.py` | Arc plots and contact-map plots |
 | `pcurves.py` | P(s) curves; score vs Rao Hi-C |
-| `test_cohesin.py` | Unit tests for cohesin movement and CTCF blocking |
+| `tests/test_cohesin.py` | Unit tests for cohesin movement and CTCF blocking |
+
+All modules are in `src/`. Input data is in `data/`, figures are saved to `results/`.
 
 ## Model
 
@@ -50,7 +56,7 @@ Run:
   A bound cohesin moves each leg one site outward.
 - At a CTCF site, a leg is blocked with probability `prob_block`
   (default 1.0)
-- Each step, a cohesin unbinds with probability 0.007
+- Each step, a cohesin unbinds with probability 0.01
 - Snapshots are taken every 10 steps. The second half is used
   for averaging.
 
@@ -71,14 +77,14 @@ Maps average the second half of the snapshots.
 
 ### Loop-based contact maps (`loop.py`)
 
-![Contact map, no CTCF blocking](contact_map_p0.0.png)
+![Contact map, no CTCF blocking](results/contact_map_p0.0.png)
 
 **No CTCF blocking (p = 0.0).** Observed/expected contact map,
 6 kb per bin. Cohesins load and extrude anywhere, so loops are
 spread evenly along the region. The result is a uniform band
 along the diagonal with no domain structure.
 
-![Contact map, CTCF blocking](contact_map_p0.99.png)
+![Contact map, CTCF blocking](results/contact_map_p0.99.png)
 
 **CTCF blocking (p = 0.99).** Same map, but cohesin legs stop at
 CTCF sites. Square domains appear along the diagonal. Each square
@@ -88,7 +94,7 @@ predicts.
 
 ### Shortest-path contact map (`sh_loop.py`)
 
-![Contact map, shortest-path model](contact_map_shortest_path.png)
+![Contact map, shortest-path model](results/contact_map_shortest_path.png)
 
 **Shortest-path model (CTCF blocking p = 1.0).** Contact
 probability on a log scale; axes are bin indices (18 kb per bin).
@@ -99,7 +105,7 @@ distance, but that falloff is partly set by the model's power law.
 
 ### Loops in the final snapshot
 
-![Loop arcs, no CTCF blocking](arcs_p0.0.png)
+![Loop arcs, no CTCF blocking](results/arcs_p0.0.png)
 
 **No CTCF blocking (p = 0.0).** Each arc is one cohesin loop in
 the last snapshot. The x-axis is lattice position (600 bp per
@@ -107,7 +113,7 @@ site). Arc width equals loop size. Loops are scattered, vary in
 size, and some cross each other, because cohesins don't collide
 in our model yet.
 
-![Loop arcs, CTCF blocking](arcs_p0.99.png)
+![Loop arcs, CTCF blocking](results/arcs_p0.99.png)
 
 **CTCF blocking (p = 0.99).** Loops now group into clusters with
 gaps in between. Within a cluster, nested loops often share an
@@ -116,7 +122,7 @@ contact map form.
 
 ### Contact probability vs distance, P(s) (`pcurves.py`)
 
-![P(s) curves](pcurve.png)
+![P(s) curves](results/pcurve.png)
 
 P(s) is the mean contact at each genomic distance (each diagonal of the
 map). Curves are normalized to 1 at 60 kb, the first distance shared by

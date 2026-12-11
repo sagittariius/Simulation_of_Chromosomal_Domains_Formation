@@ -8,6 +8,7 @@ class OrderedPair:
     left: int
     right: int
 
+# Anastasiia (original version)
 @dataclass
 class Cohesin:
     # position is coordinates of 2 sequence positions inside the cohesin ring currently
@@ -62,7 +63,8 @@ class Cohesin:
         self.bound = False
         seq.cohesin_positions.discard(self.position.left)
         seq.cohesin_positions.discard(self.position.right)
-
+        
+# Anastasiia (original version)
 @dataclass 
 class Sequence:
     length: int = 1000

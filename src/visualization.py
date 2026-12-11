@@ -18,6 +18,7 @@ def plot_contact_matrix(matrix, seq_length, ctcf_positions = None,
     fig.tight_layout()
     return fig
 
+# Anastasiia with Claude
 def plot_arcs(snapshots, start=None, end=None, path="arcs.png"):
     """
     Plots each loop as an arc. The window fits the leftmost and rightmost loops, plus a margin.

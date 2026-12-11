@@ -6,7 +6,7 @@ import math
 import matplotlib.pyplot as plt
 from matplotlib.colors import LogNorm
 
-
+# Anastasiia with Claude
 def loop(cohesins, seq, time):
     """
     Simulates cohesin loop creation on a "sequence".
@@ -34,7 +34,7 @@ def loop(cohesins, seq, time):
             snapshot_list.append(snapshot(cohesins))
     return snapshot_list, loop_sizes
     
-
+# Anastasiia with Claude
 def snapshot(cohesins):
     """
     Saves current cohesin positions in a list.
@@ -50,7 +50,7 @@ def snapshot(cohesins):
         snapshots.append((c.position.left, c.position.right))
     return snapshots
 
-
+# Anastasiia with Claude
 def shortest_path(snapshot: list, start, end , bin_width = 20):
     """
     Calculating the distance between 2 regions based on contraction from loops on the way.
@@ -87,6 +87,7 @@ def shortest_path(snapshot: list, start, end , bin_width = 20):
             break
     return distance
 
+# Anastasiia with Claude
 def distance_matrix(snapshot, seq, bin_width = 20):
     """
     Creates a distance matrix out of short distances.
@@ -106,6 +107,7 @@ def distance_matrix(snapshot, seq, bin_width = 20):
                 dist[j][i] = d
     return dist
 
+# Anastasiia with Claude
 def average_contact(snapshots, seq, bin_width=20, alpha = 1.0, n = 20):
     """
     Creating an average of matrix distances for the Hi C map.  
@@ -121,7 +123,7 @@ def average_contact(snapshots, seq, bin_width=20, alpha = 1.0, n = 20):
 
 def main():
     bounds = (65_000_000, 70_000_000)
-    genome = genome_parser("ctcf_whole_genome.bed")
+    genome = genome_parser("data/ctcf_whole_genome.bed")
     positions = ctcf_to_position(genome, "chr14", 600, bounds)
     seq = Sequence(length=(bounds[1] - bounds[0]) // 600, ctcf_positions=positions)
     cohesins = [Cohesin(position=OrderedPair(-1, -1)) for _ in range(40)]
@@ -134,8 +136,8 @@ def main():
 
     plt.imshow(contact, cmap="YlOrRd", norm=LogNorm())
     plt.colorbar(label="Contact probability")
-    plt.savefig("contact_map_shortest_path.png", dpi=150)
-    plt.show()
+    plt.savefig("results/contact_map_shortest_path.png", dpi=150)
+    plt.close()
     
 
 if __name__ == "__main__":

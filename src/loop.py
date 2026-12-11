@@ -10,6 +10,7 @@ from visualization import plot_arcs
 BP_PER_BIN = 600 # One simulation bin = 600 bp
 PROB_BLOCK = 0.99
 
+# Anastasiia with Claude
 def loop(cohesins, seq, time, prob_block=PROB_BLOCK):
     """
     Simulates cohesin loop creation on a "sequence".
@@ -37,7 +38,7 @@ def loop(cohesins, seq, time, prob_block=PROB_BLOCK):
             snapshot_list.append(snapshot(cohesins))
     return snapshot_list, loop_sizes
     
-
+# Anastasiia with Claude 
 def snapshot(cohesins):
     """
     Saves current cohesin positions in a list.
@@ -90,7 +91,7 @@ def main(prob_block=PROB_BLOCK):
     random.seed(1)
 
     bounds = (65_000_000, 70_000_000)
-    genome = genome_parser("ctcf_whole_genome.bed")
+    genome = genome_parser("data/ctcf_whole_genome.bed")
     positions = ctcf_to_position(genome, "chr14", BP_PER_BIN, bounds) # length converted to bins
     seq = Sequence(length=(bounds[1] - bounds[0]) // BP_PER_BIN, ctcf_positions=positions)
     cohesins = [Cohesin(position=OrderedPair(-1, -1)) for _ in range(40)] # 5000 kb / 40 = 125 kb per cohesin
@@ -105,7 +106,7 @@ def main(prob_block=PROB_BLOCK):
     for left, right in last_snapshot:
         if right > left:
             final.append((left, right))
-    plot_arcs(final, path=f"arcs_p{prob_block}.png")
+    plot_arcs(final, path=f"results/arcs_p{prob_block}.png")
 
     # Making contact map
     bin_width = 10 
@@ -126,7 +127,7 @@ def main(prob_block=PROB_BLOCK):
     plt.xlabel("chr14 position (Mb)")
     plt.ylabel("chr14 position (Mb)")
     plt.title(f"CTCF Blocking (p = {prob_block})")
-    plt.savefig(f"contact_map_p{prob_block}.png", dpi=150)
+    plt.savefig(f"results/contact_map_p{prob_block}.png", dpi=150)
     plt.close()
 
 
