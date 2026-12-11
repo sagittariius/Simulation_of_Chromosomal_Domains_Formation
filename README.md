@@ -26,6 +26,7 @@ Run:
 
     python loop.py       # simulation + loop-based contact map
     python sh_loop.py    # simulation + shortest-path contact map
+    python pcurves.py    # P(s) curves and score vs Rao Hi-C
     pytest               # tests
 
 ## Files
@@ -38,6 +39,7 @@ Run:
 | `parsers.py` | Reads the CTCF bed file; converts peaks to lattice positions |
 | `hic_compare.py` | Loads Rao Hi-C data; finds simulated loops; compares them with Rao loops |
 | `visualization.py` | Arc plots and contact-map plots |
+| `pcurves.py` | P(s) curves; score vs Rao Hi-C |
 | `test_cohesin.py` | Unit tests for cohesin movement and CTCF blocking |
 
 ## Model
@@ -121,8 +123,8 @@ map). Curves are normalized to 1 at 60 kb, the first distance shared by
 simulation (12 kb) and Rao (10 kb) bins. The loop-based model matches
 Rao below 60 kb, underestimates contact at 60 kb–1 Mb, and misses the
 drop beyond 1 Mb. Score = mean |log10(simulation / Rao)| at shared
-distances, 60 kb–1 Mb (lower is better): **0.277 at p = 0** (~1.9× off),
-**0.195 at p = 0.99** (~1.6× off). CTCF blocking improves the fit.
+distances, 60 kb–1 Mb (lower is better): **0.217 at p = 0** (~1.65× off),
+**0.144 at p = 0.99** (~1.39× off). CTCF blocking improves the fit.
 One run, one seed.
 
 ## Known limitations / planned work
@@ -133,8 +135,6 @@ One run, one seed.
   information).
 - Both contact models impose a power law by hand. Potentially planned:
   a Gaussian-chain polymer model.
-- Planned: P(s) curves (contact probability vs distance) compared
-  with Rao Hi-C.
 
 ## Questions for feedback
 
