@@ -4,7 +4,7 @@ if options == "loop":
     import loop
     for p in (0.0, 0.99):
         loop.main(prob_block=p)
-elif options == "sh_loop":
+elif options == "shortest-path":
     import sh_loop
     sh_loop.main()
 elif options == "pcurves":
