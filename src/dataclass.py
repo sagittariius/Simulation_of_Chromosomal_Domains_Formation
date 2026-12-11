@@ -141,6 +141,7 @@ class ContactMap:
         else:
             return self.total
 
+    # Grace
     def observed_over_expected(self):
         """
         Average map divided by the no-loop baseline. Divides out the distance baseline
