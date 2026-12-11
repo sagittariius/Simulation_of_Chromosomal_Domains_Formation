@@ -72,7 +72,7 @@ Maps average the second half of the snapshots.
 ![Contact map, no CTCF blocking](contact_map_p0.0.png)
 
 **No CTCF blocking (p = 0.0).** Observed/expected contact map,
-12 kb per bin. Cohesins load and extrude anywhere, so loops are
+6 kb per bin. Cohesins load and extrude anywhere, so loops are
 spread evenly along the region. The result is a uniform band
 along the diagonal with no domain structure.
 
