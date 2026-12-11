@@ -18,7 +18,12 @@ class Cohesin:
         # Calculates the loop size
         return self.position.right - self.position.left
 
+<<<<<<< Updated upstream
     def step(self, seq, prob_block):
+=======
+    # Ryan
+    def step(self, seq, prob_block=1.0):
+>>>>>>> Stashed changes
         # Remove the old loop end positions from the sequence
         seq.cohesin_positions.discard(self.position.left)
         seq.cohesin_positions.discard(self.position.right)
@@ -65,7 +70,7 @@ class Cohesin:
 @dataclass 
 class Sequence:
     length: int = 1000
-    detachment_chance: float = 0.007
+    detachment_chance: float = 0.01
     ctcf_positions: set[int] = field(default_factory=set)
     cohesin_positions: set[int] = field(default_factory=set)
 
@@ -77,6 +82,7 @@ class Sequence:
             spot = random.randint(0, self.length-1)
         return spot
 
+# Ryan
 @dataclass
 class ContactMap:
     """
@@ -108,6 +114,7 @@ class ContactMap:
                 # Power law decay
                 self._no_loop[i][j] = self.base_prob / ((1 + dist) ** self.decay)
 
+    # Ryan
     def add_snapshot(self, loops):
         """
         Add contact probabilities of loops in current snapshot to total
@@ -129,6 +136,7 @@ class ContactMap:
         self.total += current_snapshot_mtx
         self.num_snapshots += 1
 
+    # Ryan
     def average(self):
         if self.num_snapshots >= 1:
             return self.total/self.num_snapshots

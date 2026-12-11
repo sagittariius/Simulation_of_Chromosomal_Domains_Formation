@@ -53,6 +53,7 @@ def snapshot(cohesins):
         snapshots.append((c.position.left, c.position.right))
     return snapshots
 
+# Ryan
 def build_contact_map(seq, snapshots, bin_width):
     """
     Builds a ContactMap object based on the parameters and using the second half of snapshots.
@@ -64,7 +65,7 @@ def build_contact_map(seq, snapshots, bin_width):
 
     return contact
 
-# Claude helped with everything to do with coverage
+# Ryan and Claude(AI used for coverage)
 def loop_stats(snapshots, loop_sizes, seq_length):
     """
     Loop stats to compare to paper
@@ -84,6 +85,7 @@ def loop_stats(snapshots, loop_sizes, seq_length):
     print(f"mean {sizes_kb.mean():.0f} kb, median {np.median(sizes_kb):.0f} kb, "
           f"{np.mean(counts):.1f} loops/snapshot, coverage {np.mean(coverage):.0%}")
 
+# Ryan
 def main(prob_block=PROB_BLOCK):
     random.seed(1)
 
@@ -106,20 +108,20 @@ def main(prob_block=PROB_BLOCK):
     plot_arcs(final)
 
     # Making contact map
-    bin_width = 20 
+    bin_width = 10 
     contact_map = build_contact_map(seq, snapshots, bin_width)
     contact = contact_map.observed_over_expected()
 
     # Plotting contact map with genomic axes (Helped by Claude)
-    map_bin_bp = bin_width * BP_PER_BIN   # 20 * 600 = 12,000 bp per map bin (matches paper's resolution)
+    map_bin_bp = bin_width * BP_PER_BIN   # 10 * 600 = 6,000 bp per map bin (matches paper's resolution)
     start_mb = bounds[0] / 1e6
     end_mb = (bounds[0] + contact.shape[0] * map_bin_bp) / 1e6   # about 70.004 Mb
 
     plt.imshow(contact, cmap="YlOrRd",
             extent=[start_mb, end_mb, end_mb, start_mb])
 
-    #plt.xlim(65.0, 68.0)
-    #plt.ylim(68.0, 65.0)
+    plt.xlim(65.0, 68.0)
+    plt.ylim(68.0, 65.0)
     plt.colorbar(label="Observed / expected contact")
     plt.xlabel("chr14 position (Mb)")
     plt.ylabel("chr14 position (Mb)")
@@ -128,4 +130,4 @@ def main(prob_block=PROB_BLOCK):
 
 if __name__ == "__main__":
     for p in (0.0,0.99):
-        main(prob_block=p)
+       main(prob_block=p)
