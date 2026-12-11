@@ -3,6 +3,7 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import Arc
 import numpy as np
 
+# Grace
 def plot_contact_matrix(matrix, seq_length, ctcf_positions = None,
                         title="Contact map", label="Contact probability",
                         cmap="YlOrRd"):
