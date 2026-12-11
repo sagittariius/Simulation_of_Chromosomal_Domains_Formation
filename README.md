@@ -112,6 +112,19 @@ gaps in between. Within a cluster, nested loops often share an
 end point at the same CTCF site. This is how the domains in the
 contact map form.
 
+### Contact probability vs distance, P(s) (`pcurves.py`)
+
+![P(s) curves](pcurve.png)
+
+P(s) is the mean contact at each genomic distance (each diagonal of the
+map). Curves are normalized to 1 at 60 kb, the first distance shared by
+simulation (12 kb) and Rao (10 kb) bins. The loop-based model matches
+Rao below 60 kb, underestimates contact at 60 kb–1 Mb, and misses the
+drop beyond 1 Mb. Score = mean |log10(simulation / Rao)| at shared
+distances, 60 kb–1 Mb (lower is better): **0.277 at p = 0** (~1.9× off),
+**0.195 at p = 0.99** (~1.6× off). CTCF blocking improves the fit.
+One run, one seed.
+
 ## Known limitations / planned work
 
 - Cohesins can pass through each other. In the paper, they stay put
