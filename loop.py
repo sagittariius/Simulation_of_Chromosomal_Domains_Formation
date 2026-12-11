@@ -112,16 +112,16 @@ def main(prob_block=PROB_BLOCK):
     contact_map = build_contact_map(seq, snapshots, bin_width)
     contact = contact_map.observed_over_expected()
 
-    # Plotting contact map with genomic axes (Helped by Claude)
+    # Plotting contact map with genomic axes
     map_bin_bp = bin_width * BP_PER_BIN   # 10 * 600 = 6,000 bp per map bin (matches paper's resolution)
     start_mb = bounds[0] / 1e6
-    end_mb = (bounds[0] + contact.shape[0] * map_bin_bp) / 1e6   # about 70.004 Mb
+    end_mb = bounds[1] / 1e6
 
     plt.imshow(contact, cmap="YlOrRd",
             extent=[start_mb, end_mb, end_mb, start_mb])
 
-    plt.xlim(65.0, 68.0)
-    plt.ylim(68.0, 65.0)
+    plt.xlim(65.0, 70.0)
+    plt.ylim(70.0, 65.0)
     plt.colorbar(label="Observed / expected contact")
     plt.xlabel("chr14 position (Mb)")
     plt.ylabel("chr14 position (Mb)")
